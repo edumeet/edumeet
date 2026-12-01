@@ -14,6 +14,9 @@ We are using a rolling release versioning:
 ```
 The stable tag  is teseted by the development team and used by default for [edumeet-docker](https://github.com/edumeet/edumeet-docker/) repository installs.
 ## [Upcoming release]
+### edumeet-room-server, edumeet-media-node, edumeet-management-server
+- Dependencies: engine.io 6.6.13 with ws 8.23.1. It fixes two published denial of service problems of the WebSocket server (GHSA-37g9-w4hg-h9qr, GHSA-v775-f652-7rv6). Every installation should upgrade all three
+
 ### edumeet-client
 - Screen shares of different shapes, such as a single window or an ultrawide screen, are no longer cut off at the top and the bottom. It happened to a participant whose own screen share, extra video or drawing board was shown next to the shares of others: the rows were planned in another order than the tiles are shown in, so the browser wrapped them into more rows than fit
 - Language lists show each language in its own name and script, such as Deutsch, Polski or 简体中文, sorted by that name, with the name in the language of the page beside it. A user who cannot read the current language can find their own. This applies to the language selector and to the invitation language of a meeting and of a tenant
