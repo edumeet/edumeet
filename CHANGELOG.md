@@ -16,11 +16,16 @@ The stable tag  is teseted by the development team and used by default for [edum
 ## [Upcoming release]
 ### edumeet-room-server, edumeet-media-node, edumeet-management-server
 - Dependencies: engine.io 6.6.13 with ws 8.23.1. It fixes two published denial of service problems of the WebSocket server (GHSA-37g9-w4hg-h9qr, GHSA-v775-f652-7rv6). Every installation should upgrade all three
+- Dependencies: ws 8.23.1 also in socket.io-adapter and, in the room server and media node, in socket.io-client, so no ws 8.21 is left; tar 7.5.24. Advisories that only tar 8, glob 14 or minimatch 11 fix are listed with their reason in `osv-scanner.toml`: these packages are used only at install time and by development tools (edumeet/edumeet-room-server#160, edumeet/edumeet-media-node#64, edumeet/edumeet-management-server#61)
+
+### edumeet-common
+- Updated development dependencies (ws, tar, cross-spawn, ip-address); this does not change the common package version used by the server images (edumeet/edumeet-common#17)
 
 ### edumeet-client
 - Screen shares of different shapes, such as a single window or an ultrawide screen, are no longer cut off at the top and the bottom. It happened to a participant whose own screen share, extra video or drawing board was shown next to the shares of others: the rows were planned in another order than the tiles are shown in, so the browser wrapped them into more rows than fit
 - Language lists show each language in its own name and script, such as Deutsch, Polski or 简体中文, sorted by that name, with the name in the language of the page beside it. A user who cannot read the current language can find their own. This applies to the language selector and to the invitation language of a meeting and of a tenant
 - The video of another participant, and its full screen and own window buttons, have `data-edumeet-*` attributes, so that programs that control the page (see browser-automation.md) can find them. The own window button closes the window again when it is clicked a second time
+- Dependencies: ws 8.23.1, tar 7.5.24, eslint 10.16 and typescript-eslint 8.74. None of them is part of the browser build; ws is used only in the tests (edumeet/edumeet-client#343)
 
 ## [4.2-20261127-stable] - 2026-11-27
 This is the current stable release.
