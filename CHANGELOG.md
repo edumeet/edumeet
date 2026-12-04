@@ -54,7 +54,7 @@ The stable tag  is teseted by the development team and used by default for [edum
 - `--samplesUploadUri`: a custom S3 endpoint with a user name or password in it is refused, and error messages no longer print the URI. A parameter given more than once, or an endpoint with a query string or fragment, now disables uploads with a warning instead of being used (edumeet/edumeet-media-node@9d7f65c, edumeet/edumeet-media-node#70)
 - Samples in parts: with `--samplesPartMinutes <minutes>` (5 to 1440) a client's samples are uploaded in parts while the client is still there, so a long meeting shows in storage while it runs and the store path holds at most one part per client. Off by default (edumeet/edumeet-media-node#62)
 - `?compress=gzip` on an `s3://` upload URI stores client sample files gzip-compressed, about ten times smaller. Off by default. The stats dashboard reads such files; take the parameter out before going back to an older media node image (edumeet/edumeet-media-node#63)
-- The Docker image no longer sets `DEBUG=edumeet:*`, so a `DEBUG` set by the operator applies. The application's log level is set with `LOG_LEVEL` (edumeet/edumeet-media-node#69)
+- The Dockerfile of the edumeet-media-node repository no longer sets `DEBUG=edumeet:*`, so a `DEBUG` set by the operator applies to an image built from it. The media node's own log level is set with `LOG_LEVEL`. The images on Docker Hub are built with the Dockerfile of edumeet-docker and do not change: there `MN_DEBUG` in `.env` sets `DEBUG`, as before (edumeet/edumeet-media-node#69)
 
 ### edumeet-common
 - Updated development dependencies (ws, tar, cross-spawn, ip-address); this does not change the common package version used by the server images (edumeet/edumeet-common#17, #21)
