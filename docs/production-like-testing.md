@@ -48,11 +48,15 @@ problems we hit doing that, roughly in setup order.
 ## Login through Keycloak (or any OIDC provider)
 
 1. In Keycloak, create a realm and a **confidential** client.
-   `configs/kc/dev.json` is an importable example: mount it at
-   `/opt/keycloak/data/import/` and start Keycloak with `start --import-realm`.
-   **That example's client secret and test-user password are public in the
-   repository**, so change both before exposing the host. Also turn on
-   brute-force protection and turn off "direct access grants".
+   `configs/kc/dev.json` is an importable example realm: in the Keycloak admin
+   console, create a realm and select the file as resource file. It has no
+   users and no client secret (Keycloak generates one), allows only the
+   management server's callback, sign-out page and origin, has "direct access
+   grants" off and brute-force protection on; see
+   [example realm](https://github.com/edumeet/edumeet-docker/blob/main/docs/authentication.md#example-realm).
+   A realm imported from the file of 4.2-20261127-stable or older has a public
+   secret and a test user: see
+   [GHSA-xxp5-2mv5-fgj7](https://github.com/edumeet/edumeet-docker/security/advisories/GHSA-xxp5-2mv5-fgj7).
 2. In the management server (admin UI or REST), create a **tenant**, a **tenant
    FQDN** (the host name users open) and a **tenant OAuth** entry. The OAuth
    entry needs `key`, `secret`, `authorize_url`, `access_url`, `profile_url` and
