@@ -10,10 +10,13 @@ We are using a rolling release versioning:
 ```
 <version>-<date of release>-<tag>
 
-4.2-20261127-stable
+4.2-20261205-stable
 ```
 The stable tag  is teseted by the development team and used by default for [edumeet-docker](https://github.com/edumeet/edumeet-docker/) repository installs.
 ## [Upcoming release]
+
+## [4.2-20261205-stable] - 2026-12-05
+This is the current stable release.
 ### general
 - **edumeet-docker, how to upgrade**: follow the [upgrade steps](https://github.com/edumeet/edumeet-docker/blob/main/docs/operations.md#upgrading-to-a-new-release) as for the last release, and restart the proxy after `docker compose up -d` (`docker compose restart proxy`): its template has changed. There is no database migration in this release
 - **edumeet-docker, action needed if you ran 4.1 or older with the bundled Keycloak**: up to 4.1 the stack imported the example realm `configs/kc/dev.json` into Keycloak, with a user `edumeet` whose password is `edumeet`, a client secret that is public in the repository, any address allowed as redirect URI, and no brute force detection. Upgrading does not remove a realm that is already in Keycloak. Your Keycloak has such a realm if it has a client `edumeet-dev-client`: follow the steps in [the old example realm](https://github.com/edumeet/edumeet-docker/blob/main/docs/authentication.md#an-installation-that-has-the-old-example-realm) (new secret, exact addresses, brute force detection on, delete the user `edumeet`, look for a user `edumeet@edumeet.edumeet` in `/mgmt-admin`). Restoring Keycloak data saved before these steps brings the realm back ([GHSA-xxp5-2mv5-fgj7](https://github.com/edumeet/edumeet-docker/security/advisories/GHSA-xxp5-2mv5-fgj7))
@@ -75,7 +78,6 @@ The stable tag  is teseted by the development team and used by default for [edum
 - Dependencies: dompurify 3.5.1. The client sanitizes chat messages with an allow-list and does not use `SAFE_FOR_TEMPLATES`, so GHSA-qm7q-q8h9-jg8q did not affect it (edumeet/edumeet-client#350)
 
 ## [4.2-20261127-stable] - 2026-11-27
-This is the current stable release.
 ### general
 - **Security release**: it fixes twelve security advisories, four of them of high severity, in the management server, room-server, media node, client and edumeet-docker. Every installation should upgrade. All four images are new, and edumeet-docker has a new image for the file-sharing tracker, `edumeet/tracker:4.2-20261127-stable`. There is no database migration in this release
 - **edumeet-docker, how to upgrade**: this release needs the new `docker-compose.yml` and proxy template, so changing `TAG` is not enough. Follow the [upgrade steps](https://github.com/edumeet/edumeet-docker/blob/main/docs/operations.md#upgrading-to-a-new-release). A plain `git pull` stops, because `.env` holds the values of the installation; the steps set them aside with `git stash` and put them back. After `docker compose up -d` the proxy has to be restarted (`docker compose restart proxy`), or it keeps its old template (edumeet/edumeet-docker#104)
