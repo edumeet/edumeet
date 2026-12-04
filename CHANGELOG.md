@@ -14,6 +14,8 @@ We are using a rolling release versioning:
 ```
 The stable tag  is teseted by the development team and used by default for [edumeet-docker](https://github.com/edumeet/edumeet-docker/) repository installs.
 ## [Upcoming release]
+### general
+- **Deprecation**: support for MySQL and MariaDB in the management server is deprecated. We plan to drop it in the releases from the beginning of 2027; PostgreSQL will then be the only supported database. 4.2-20261205-stable still supports MySQL and MariaDB. If your installation uses one of them, plan a move to PostgreSQL, and tell us on Discord or in an issue on GitHub if that is a problem
 
 ## [4.2-20261205-stable] - 2026-12-05
 This is the current stable release.
