@@ -17,6 +17,9 @@ The stable tag  is teseted by the development team and used by default for [edum
 ### general
 - **Deprecation**: support for MySQL and MariaDB in the management server is deprecated. We plan to drop it in the releases from the beginning of 2027; PostgreSQL will then be the only supported database. 4.2-20261205-stable still supports MySQL and MariaDB. If your installation uses one of them, plan a move to PostgreSQL, and tell us on Discord or in an issue on GitHub if that is a problem
 
+### edumeet-room-server, edumeet-client
+- Bots: a bot page tells the room server who it hears speak each time the loudest participant changes, or that nobody speaks. While the bot runs a transcription, the room server sends these changes, with the participant's display name and the server's time, to the bot's provider at most once a second (`POST /v1/bots/<botId>/speakers`, see [BOT-PROVIDER-API.md](BOT-PROVIDER-API.md)), so the provider can put names on the transcript with any speech recognition. A provider that answers 404 gets no more for that bot. Upgrade the room server before the client: an older room server does not know the report and logs an error each time the speaker changes
+
 ## [4.2-20261205-stable] - 2026-12-05
 This is the current stable release.
 ### general

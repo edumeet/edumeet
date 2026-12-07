@@ -64,7 +64,7 @@ manually, as before. Such a row gets no button in the room.
 
 ## The API
 
-The API has three calls. All calls send the API key in the `Authorization` header:
+The API has four calls. All calls send the API key in the `Authorization` header:
 
 ```
 Authorization: Bearer <api key>
@@ -234,6 +234,48 @@ listed job in these conditions:
 A special case: the `room.url` of a bot contains `botType` when its row offered exactly one job
 type. If the row does not offer that job type any more when the bot comes back, edumeet refuses the
 bot with `botTokenRejected`. This occurs before edumeet makes the listing call.
+
+### Receive who speaks
+
+```http
+POST <api url>/v1/bots/7d3e5a10-0000-4000-8000-7d3e5a100001/speakers?host=meet.example.org&roomId=lecture1
+```
+
+```json
+{
+  "changes": [
+    { "at": "2026-12-07T10:00:00.000Z", "peerId": "p-4f2a", "name": "Anna Nowak" },
+    { "at": "2026-12-07T10:00:04.500Z" }
+  ]
+}
+```
+
+edumeet sends this request only while the bot does a `transcriber` job. Each change tells who
+speaks from the time `at` until the next change. A change without `peerId` and `name` tells that
+nobody speaks. Use the changes to put names on the parts of the transcript. Thus you can use any
+speech recognition, also one that does not identify speakers.
+
+- The page of the bot finds the loudest participant two times each second. edumeet sends a change
+  only when the speaker changes. When two people speak at the same time, the louder person is the
+  speaker.
+- `name` is the display name of the participant in the room. `peerId` identifies the participant
+  during the meeting. Two participants can have the same name, but they have different `peerId`
+  values. A participant who connects again after a long interruption can get a new `peerId`.
+- `at` is the time of the edumeet server when the change arrived, in UTC. A change arrives
+  approximately 0.5 to 1 second after the speech starts.
+- edumeet collects the changes and sends them at most one time each second. edumeet sends one
+  request at a time, in sequence. A request contains 1 to 50 changes.
+- `host` and `roomId` identify the room, as in **List the jobs of a bot**. Accept the changes only
+  for a bot that you started for that host and room.
+- When the job stops, edumeet sends the changes that it collected before the stop.
+
+Answer `204`, or a different 2xx status. If you do not use these changes, or if you do not know the
+bot, answer `404`. Then edumeet sends no more changes for this bot. After an error or a timeout,
+edumeet does not send the request again, and it waits 10 seconds before the next request. Thus the
+changes can have a gap. edumeet loses the changes that occur while an edumeet server restarts.
+
+The changes contain the names of people. Keep them only as long as the transcript, and delete them
+with it.
 
 ### Tell people about the recording
 
@@ -422,6 +464,8 @@ must confirm.
   for its other jobs. Answer a `DELETE` also for a job that you do not know any more.
 - Answer `GET /v1/bots/<botId>` with the jobs that a bot runs. Answer it only for the host and room
   that you started the bot for.
+- For a `transcriber` job, accept `POST /v1/bots/<botId>/speakers`, or answer `404`. Delete the
+  names with the transcript.
 - When the recording is ready, tell the `recipients` where it is. Tell only them. Send from an
   address of the institution. If the meeting had breakout rooms, send one notice for each meeting,
   grouped by `room.mainSessionId`.

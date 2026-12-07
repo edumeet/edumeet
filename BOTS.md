@@ -148,6 +148,10 @@ provider a separate job for each session, with its own `room.url`.
 - **The page reports that the bot is running.** While the bot is in the meeting, a page with a
   `botId` tells edumeet every 20 seconds that its bot is running. edumeet expects this heartbeat.
   Thus a bot that only records does not need code for edumeet.
+- **The page tells edumeet who speaks.** A page with a `botId` tells edumeet each time the loudest
+  participant changes, or when nobody speaks. During a transcription, edumeet sends these changes
+  to the provider, so the provider can put names in the transcript. The bot does not need code for
+  this.
 - After a lost connection, the page reconnects automatically for approximately 95 seconds. If the
   bot comes back in 60 seconds or less, the bot keeps its jobs. A page reload counts as a return.
 - Outside the meeting, the page shows only the background. This is true while the page connects,
