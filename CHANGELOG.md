@@ -20,6 +20,9 @@ The stable tag  is teseted by the development team and used by default for [edum
 ### edumeet-room-server, edumeet-client
 - Bots: a bot page tells the room server who it hears speak each time the loudest participant changes, or that nobody speaks. While the bot runs a transcription, the room server sends these changes, with the participant's display name and the server's time, to the bot's provider at most once a second (`POST /v1/bots/<botId>/speakers`, see [BOT-PROVIDER-API.md](BOT-PROVIDER-API.md)), so the provider can put names on the transcript with any speech recognition. A provider that answers 404 gets no more for that bot. Upgrade the room server before the client: an older room server does not know the report and logs an error each time the speaker changes
 
+### edumeet-client
+- File sharing: a file can be downloaded again. The browser kept the pieces of every shared and downloaded file after the meeting, so a second download of the same file (after a reload or a reconnect, or when it was shared again in a later meeting) found them and stayed at 0 % without Save. Each tab now keeps its pieces in a folder of its own in the browser's private storage, and deletes them when the file is removed from the list, when a moderator clears all files and when the participant leaves. What closed or crashed tabs left, and the pieces that earlier versions kept, are removed when a page joins a room. Two tabs of one browser no longer share pieces: removing a file in one tab no longer stops the others in the meeting from downloading it from the other tab (edumeet/edumeet-client#353)
+
 ## [4.2-20261205-stable] - 2026-12-05
 This is the current stable release.
 ### general
