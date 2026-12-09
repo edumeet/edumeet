@@ -20,6 +20,9 @@ The stable tag  is teseted by the development team and used by default for [edum
 ### edumeet-room-server
 - **Changes behaviour**: the room server sends the media node secret in the handshake body (`auth`), no longer in the query of the address, where a proxy in front of a media node logged it. A media node that refuses the connection is logged with the likely cause: a wrong secret, or a media node of 4.2-20261205-stable or older (edumeet/edumeet-room-server#178)
 
+### edumeet-client
+- Room systems: `/sip-login` does nothing inside another site's frame. Opened from anywhere but the SIP gateway's remote control, it asks for Continue after the login before it hands the sign-in to the room system, and `/sip-login?signout` asks for a click on Log out; from the remote control both stay one tap. The SIP gateway gets the person's sign-in (their management server token), so `sipGatewayUrl` must point to a gateway the operator runs and trusts (edumeet/edumeet-client#361)
+
 ## [4.2-20261209-stable] - 2026-12-09
 This is the current stable release.
 ### general
