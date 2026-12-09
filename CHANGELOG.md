@@ -14,6 +14,11 @@ We are using a rolling release versioning:
 ```
 The stable tag  is teseted by the development team and used by default for [edumeet-docker](https://github.com/edumeet/edumeet-docker/) repository installs.
 ## [Upcoming release]
+### general
+- **Order of upgrade: media nodes first, then the room server.** The room server of this release sends its secret to the media nodes only in the handshake body. A media node of 4.2-20261205-stable or older reads it only from the address and refuses the room server, so rooms get no media. Media nodes of 4.2-20261209-stable or newer accept both. With edumeet-docker the media node comes with the release; upgrade media nodes you run elsewhere, also those of other operators, before the room server (see edumeet-room-server below)
+
+### edumeet-room-server
+- **Changes behaviour**: the room server sends the media node secret in the handshake body (`auth`), no longer in the query of the address, where a proxy in front of a media node logged it. A media node that refuses the connection is logged with the likely cause: a wrong secret, or a media node of 4.2-20261205-stable or older (edumeet/edumeet-room-server#178)
 
 ## [4.2-20261209-stable] - 2026-12-09
 This is the current stable release.
