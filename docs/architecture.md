@@ -10,69 +10,64 @@ each deployment's own guide.
 ## Components
 
 ```mermaid
-flowchart LR
+flowchart TB
     user["Browser<br/>eduMEET web app"]
 
-    subgraph host["Docker host"]
-        direction LR
+    subgraph proxy["Nginx proxy"]
+        sni["TLS router<br/>by requested domain"]
+        web["Website<br/>MAIN_DOMAIN"]
+        turntls["TURN over TLS<br/>MEDIA_DOMAIN"]
+    end
+    certbot["Certbot<br/>Let's Encrypt"]
 
-        subgraph proxy["Nginx proxy, public HTTPS"]
-            sni["TLS router<br/>by requested domain"]
-            web["Website<br/>MAIN_DOMAIN"]
-            turntls["TURN over TLS<br/>MEDIA_DOMAIN"]
-        end
-        certbot["Certbot<br/>Let's Encrypt certificates"]
-
-        subgraph services["Compose network"]
-            client["edumeet-client<br/>web app files"]
-            room["edumeet-room-server<br/>signaling, rooms, peers"]
-            mgmt["edumeet-management-server<br/>tenants, rooms, accounts, login"]
-            kc["Keycloak<br/>OIDC identity provider"]
-            tracker["Tracker<br/>file sharing"]
-        end
-
-        subgraph private["Internal-only network"]
-            db[("PostgreSQL")]
-        end
-
-        subgraph hostnet["Host network"]
-            media["edumeet-media-node<br/>mediasoup SFU"]
-            turn["coturn<br/>TURN relay"]
-        end
-
-        subgraph stats["Optional: call quality statistics"]
-            s3[("Sample storage<br/>S3")]
-            dash["edumeet-stats<br/>dashboard"]
-        end
+    subgraph services["Compose network"]
+        client["edumeet-client<br/>web app files"]
+        room["edumeet-room-server<br/>signaling, rooms, peers"]
+        mgmt["edumeet-management-server<br/>tenants, rooms, accounts, login"]
+        kc["Keycloak<br/>OIDC identity provider"]
+        tracker["Tracker<br/>file sharing"]
+        dash["edumeet-stats<br/>dashboard (optional)"]
     end
 
-    user -->|"HTTPS and WebSocket<br/>443/TCP"| sni
-    user -.->|"HTTP redirect, certificate check<br/>80/TCP"| web
-    sni -->|"MAIN_DOMAIN<br/>4443 internal"| web
-    sni -->|"MEDIA_DOMAIN<br/>3479 internal"| turntls
+    subgraph hostnet["Host network"]
+        turn["coturn<br/>TURN relay"]
+        media["edumeet-media-node<br/>mediasoup SFU"]
+    end
+
+    db[("PostgreSQL<br/>internal-only network")]
+    s3[("Sample storage, S3<br/>(optional)")]
+
+    user -->|"443/TCP<br/>HTTPS, WebSocket, TURN"| sni
+    user -.->|"80/TCP<br/>redirect, certificate check"| web
+    sni -->|"MAIN_DOMAIN<br/>4443"| web
+    sni -->|"MEDIA_DOMAIN<br/>3479"| turntls
+    certbot -.->|certificates| web
+
     web -->|"/ → 80"| client
     web -->|"/socket.io → 8443"| room
     web -->|"/mgmt, /auth → 3030"| mgmt
     web -->|"/kc → 8443"| kc
     web -->|"/trackerURL → 8000"| tracker
     web -.->|"/stats → 3000"| dash
-    certbot -.->|certificates| web
 
     room -->|"rooms, permissions<br/>3030"| mgmt
-    room -->|"media control over TLS<br/>pinned certificate, 3000/TCP"| media
     mgmt -->|OIDC| kc
     mgmt -->|5432| db
+    dash -.->|sign-in| mgmt
 
-    user ==>|"WebRTC audio and video<br/>40000-40249 UDP and TCP"| media
+    room -->|"media control, TLS<br/>3000/TCP"| media
     turntls -->|3478/TCP| turn
     turn ==>|"relayed media<br/>from 50000-60000/UDP"| media
+    user ==>|"WebRTC audio and video<br/>40000-40249 UDP and TCP"| media
 
-    media -.->|"WebRTC statistics<br/>S3 on 127.0.0.1:7070"| s3
+    media -.->|"statistics<br/>127.0.0.1:7070"| s3
     s3 -.->|7070| dash
-    dash -.->|"sign-in"| mgmt
 
     classDef fullOnly stroke-dasharray: 5 5
     class mgmt,kc,tracker,db,s3,dash fullOnly
+    style proxy fill:none
+    style services fill:none
+    style hostnet fill:none
 ```
 
 Boxes with a dashed border exist only in the full deployment. The ports are
