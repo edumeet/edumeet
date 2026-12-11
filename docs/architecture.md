@@ -133,7 +133,7 @@ through a separate gateway deployment, which is not shown here.
 ## More detail
 
 - Full deployment:
-  [component architecture](https://github.com/edumeet/edumeet-docker/blob/main/docs/installation.md#architecture),
+  [installation and architecture](https://github.com/edumeet/edumeet-docker/blob/main/docs/installation.md#architecture),
   [networking and ports](https://github.com/edumeet/edumeet-docker/blob/main/docs/networking.md)
   and [authentication](https://github.com/edumeet/edumeet-docker/blob/main/docs/authentication.md)
 - Minimal deployment: [networking](minimal-deployment.md#networking)

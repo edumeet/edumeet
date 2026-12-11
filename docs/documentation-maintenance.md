@@ -56,8 +56,8 @@ separate when their defaults or setup steps differ.
 | Change | Check against |
 | --- | --- |
 | Minimal Docker ports, certificates or setup | `edumeet`'s `docker-compose.yml`, `proxy/nginx.conf.template`, `room-server/config.json.template` and `run-first.sh` |
-| Full Docker ports, addresses or certificates | `edumeet-docker`'s Compose file, `.env`, proxy and server templates, and `utils/` scripts. Keep the port SVG and draw.io source in sync. |
-| Services, ports, proxy routes or networks in the [architecture overview](architecture.md) | Both Compose files and proxy templates (`edumeet` and `edumeet-docker`, including `docker-compose.stats.yml`), and the full deployment's component SVG |
+| Full Docker ports, addresses or certificates | `edumeet-docker`'s Compose file, `.env`, proxy and server templates, and `utils/` scripts, and the ports in the architecture diagrams. |
+| Services, ports, proxy routes or networks in the [architecture overview](architecture.md) | Both Compose files and proxy templates (`edumeet` and `edumeet-docker`, including `docker-compose.stats.yml`), and the copy of the diagrams in `edumeet-docker`'s `docs/installation.md`; keep the two copies the same apart from the dashed-border classes |
 | Development commands or versions | `dev-workspace/`, the component `package.json` files and the current component configuration examples |
 | Authentication, meetings or invitations | Management-server and room-server behavior, relevant client UI, and full Docker configuration |
 | Bots, automation, encryption or webinars | The relevant component code and tests. Label historical measurements and unverified assumptions. |
