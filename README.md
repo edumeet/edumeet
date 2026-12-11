@@ -60,6 +60,7 @@ instead.
 
 ### Deploy and operate
 
+- [Architecture overview](docs/architecture.md) — how the services, proxy and TURN fit together
 - [Minimal Docker deployment](docs/minimal-deployment.md) — install and operate without management or login
 - [Full Docker deployment](https://github.com/edumeet/edumeet-docker#readme) — management and optional login
 - [Suspicious clients](SUSPICIOUS-CLIENTS.md) — monitor unusual connections and optionally configure bans
@@ -81,7 +82,7 @@ instead.
 
 ## Development
 
-eduMEET consists of four services, each in its own repository: [edumeet-client](https://github.com/edumeet/edumeet-client), [edumeet-room-server](https://github.com/edumeet/edumeet-room-server), [edumeet-media-node](https://github.com/edumeet/edumeet-media-node) and [edumeet-management-server](https://github.com/edumeet/edumeet-management-server), plus the shared library [edumeet-common](https://github.com/edumeet/edumeet-common).
+eduMEET consists of four services, each in its own repository: [edumeet-client](https://github.com/edumeet/edumeet-client), [edumeet-room-server](https://github.com/edumeet/edumeet-room-server), [edumeet-media-node](https://github.com/edumeet/edumeet-media-node) and [edumeet-management-server](https://github.com/edumeet/edumeet-management-server), plus the shared library [edumeet-common](https://github.com/edumeet/edumeet-common). The [architecture overview](docs/architecture.md) shows how they connect in a deployment.
 
 To run them all from source, first check the prerequisites and safety notes in
 [DEVELOPMENT.md](DEVELOPMENT.md). The commands below create a new workspace;
