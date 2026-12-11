@@ -9,6 +9,11 @@ each deployment's own guide.
 
 ## Components
 
+The first diagram shows the web, signaling and management paths, the second
+the audio, video and TURN paths. The proxy and the room server appear in both.
+
+### Web, signaling and management
+
 ```mermaid
 flowchart TB
     user["Browser<br/>eduMEET web app"]
@@ -16,7 +21,6 @@ flowchart TB
     subgraph proxy["Nginx proxy"]
         sni["TLS router<br/>by requested domain"]
         web["Website<br/>MAIN_DOMAIN"]
-        turntls["TURN over TLS<br/>MEDIA_DOMAIN"]
     end
     certbot["Certbot<br/>Let's Encrypt"]
 
@@ -29,18 +33,11 @@ flowchart TB
         dash["edumeet-stats<br/>dashboard (optional)"]
     end
 
-    subgraph hostnet["Host network"]
-        turn["coturn<br/>TURN relay"]
-        media["edumeet-media-node<br/>mediasoup SFU"]
-    end
-
     db[("PostgreSQL<br/>internal-only network")]
-    s3[("Sample storage, S3<br/>(optional)")]
 
-    user -->|"443/TCP<br/>HTTPS, WebSocket, TURN"| sni
+    user -->|"443/TCP<br/>HTTPS, WebSocket"| sni
     user -.->|"80/TCP<br/>redirect, certificate check"| web
     sni -->|"MAIN_DOMAIN<br/>4443"| web
-    sni -->|"MEDIA_DOMAIN<br/>3479"| turntls
     certbot -.->|certificates| web
 
     web -->|"/ → 80"| client
@@ -55,22 +52,51 @@ flowchart TB
     mgmt -->|5432| db
     dash -.->|sign-in| mgmt
 
-    room -->|"media control, TLS<br/>3000/TCP"| media
+    classDef fullOnly stroke-dasharray: 5 5
+    class mgmt,kc,tracker,db,dash fullOnly
+    style proxy fill:none
+    style services fill:none
+```
+
+### Audio, video and TURN
+
+```mermaid
+flowchart TB
+    user["Browser<br/>eduMEET web app"]
+
+    subgraph proxy["Nginx proxy"]
+        sni["TLS router<br/>by requested domain"]
+        turntls["TURN over TLS<br/>MEDIA_DOMAIN"]
+    end
+
+    room["edumeet-room-server<br/>Compose network"]
+
+    subgraph hostnet["Host network"]
+        turn["coturn<br/>TURN relay"]
+        media["edumeet-media-node<br/>mediasoup SFU"]
+    end
+
+    s3[("Sample storage, S3<br/>(optional)")]
+    dash["edumeet-stats<br/>dashboard (optional)"]
+
+    user ==>|"WebRTC audio and video<br/>40000-40249 UDP and TCP"| media
+    user -->|"443/TCP<br/>TURN over TLS"| sni
+    sni -->|"MEDIA_DOMAIN<br/>3479"| turntls
     turntls -->|3478/TCP| turn
     turn ==>|"relayed media<br/>from 50000-60000/UDP"| media
-    user ==>|"WebRTC audio and video<br/>40000-40249 UDP and TCP"| media
+    room -->|"media control, TLS<br/>3000/TCP"| media
 
     media -.->|"statistics<br/>127.0.0.1:7070"| s3
     s3 -.->|7070| dash
 
     classDef fullOnly stroke-dasharray: 5 5
-    class mgmt,kc,tracker,db,s3,dash fullOnly
+    class s3,dash fullOnly
     style proxy fill:none
-    style services fill:none
     style hostnet fill:none
 ```
 
-Boxes with a dashed border exist only in the full deployment. The ports are
+In both diagrams, boxes with a dashed border exist only in the full
+deployment. The ports are
 the defaults: only 80/TCP, 443/TCP and the media range 40000-40249 (UDP and
 TCP) need to be open to the internet. The other ports are used between services
 on the host or the Compose network. The coturn relay range 50000-60000/UDP is
