@@ -14,6 +14,8 @@ We are using a rolling release versioning:
 ```
 The stable tag  is teseted by the development team and used by default for [edumeet-docker](https://github.com/edumeet/edumeet-docker/) repository installs.
 ## [Upcoming release]
+### edumeet-room-server, edumeet-media-node, edumeet-management-server, edumeet-client, edumeet-common
+- Dependencies: semver 7.8.6, 6.3.2 and 5.7.3, which fix a slow parse of long crafted version ranges (GHSA-rfgr-cjwv-66j6), so the OSV scans pass again. No range from outside reaches semver: at runtime only jsonwebtoken uses it, with a fixed range of its own, and it is not part of the browser build (edumeet/edumeet-room-server#185, edumeet/edumeet-media-node#78, edumeet/edumeet-management-server#107, edumeet/edumeet-client#389, edumeet/edumeet-common#24)
 
 ## [4.2-20261216-stable] - 2026-12-16
 This is the current stable release.
