@@ -14,6 +14,11 @@ We are using a rolling release versioning:
 ```
 The stable tag  is teseted by the development team and used by default for [edumeet-docker](https://github.com/edumeet/edumeet-docker/) repository installs.
 ## [Upcoming release]
+### edumeet-client
+- Video background: one switch Off, Blur, Image on the join page, in the lobby, in the media settings and in the camera button's menu, instead of separate blur and image buttons. Image brings back the picture chosen last; pressed while an image is on, it opens the picker. Deleting the picture in use removes the background, and Remove all images no longer turns blur off. Closing the picker no longer turns off the camera and microphone preview behind it. The camera is closed when the background effect fails to start, and a preview stopped while the camera restarts stays off (edumeet/edumeet-client#392)
+- Background blur: the blur follows the short side of the picture, so it has the same strength at every camera resolution and when a phone is turned. At the default 640x360 it looks nearly as before; from 1280 wide upwards it is much stronger, at 320x180 weaker. The blur and the model's input average the camera's pixels instead of picking single ones (edumeet/edumeet-client#390)
+- Background blur and image: the edge of the person no longer flickers, because the mask carries over from frame to frame. Things the model takes for a person apart from the real one, such as a poster or a projector, are blurred: the mask keeps its largest region and any region of at least a quarter of its size, so a person much smaller in the back, or a hand whose arm is outside the picture, can be blurred too (edumeet/edumeet-client#391)
+
 ### edumeet-room-server, edumeet-media-node, edumeet-management-server, edumeet-client, edumeet-common
 - Dependencies: semver 7.8.6, 6.3.2 and 5.7.3, which fix a slow parse of long crafted version ranges (GHSA-rfgr-cjwv-66j6), so the OSV scans pass again. No range from outside reaches semver: at runtime only jsonwebtoken uses it, with a fixed range of its own, and it is not part of the browser build (edumeet/edumeet-room-server#185, edumeet/edumeet-media-node#78, edumeet/edumeet-management-server#107, edumeet/edumeet-client#389, edumeet/edumeet-common#24)
 
